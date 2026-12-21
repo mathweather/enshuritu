@@ -78,10 +78,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .line .d{display:inline-block}
 .line .d.new{animation:pop .18s ease-out}
 .line .d.miss{color:var(--red);text-decoration:underline}
-.cursor{display:inline-block;width:1.05ch;height:1.25em;margin-left:2px;border:3px solid var(--wood-d);border-radius:4px;
+.cursor{--bd:3px;display:inline-block;flex:none;width:calc(1.05ch + var(--bd)*2);height:calc(1.1em + var(--bd)*2);margin-left:2px;border:var(--bd) solid var(--wood-d);border-radius:4px;
   background:#fffaf0;line-height:1.1em;vertical-align:-.2em;text-align:center}
+.cursor::before{content:"\200b"}
 .cursor.ghost{color:rgba(59,36,18,.4)}
-@media (max-width:480px){.poster{padding:8px 6px 10px}}
+@media (max-width:480px){.poster{padding:8px 6px 10px}.cursor{--bd:2px;margin-left:1px}}
 .cursor.bad{color:var(--red);border-color:var(--red);background:#ffe3df}
 @keyframes pop{from{transform:scale(1.5)}to{transform:scale(1)}}
 .count{font-size:clamp(15px,4cqw,20px)}.count b{font-size:1.5em;color:var(--wood-d)}
